@@ -1,0 +1,32 @@
+# 将此文件复制到你自己的私有仓库 .github/workflows/dengta-monitor.yml
+# 在仓库 Settings -> Secrets and variables -> Actions 中填入对应的 API Key 与 Webhook
+# 即可零成本实现每天定时巡检 + 余额/到期微信/飞书/钉钉推送！
+
+name: Dengta Daily Radar
+
+on:
+  schedule:
+    # 每天北京时间 09:00 自动巡检（UTC 01:00）
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+jobs:
+  patrol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run Dengta Check & Notify
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          SILICONFLOW_API_KEY: ${{ secrets.SILICONFLOW_API_KEY }}
+          MOONSHOT_API_KEY: ${{ secrets.MOONSHOT_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+          FEISHU_SECRET: ${{ secrets.FEISHU_SECRET }}
+          BARK_URL: ${{ secrets.BARK_URL }}
+        run: npx dengta-cli check --config dengta.yaml --notify

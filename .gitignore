@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dengta.yaml
+.env
+.env.*
+*.log
+*.mp4
+macos/Dengta.app/
+.DS_Store

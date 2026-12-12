@@ -1,0 +1,61 @@
+{
+  "name": "dengta-cli",
+  "version": "0.1.0",
+  "description": "灯塔 (Dengta) — 面向开发者的终端余额与到期雷达：一站式监控 AI API 余额、SSL 证书、域名、服务探活与续费到期，支持飞书/钉钉/企微/Bark/Server酱告警",
+  "keywords": [
+    "cli",
+    "tui",
+    "monitor",
+    "deepseek",
+    "siliconflow",
+    "moonshot",
+    "openrouter",
+    "ssl",
+    "whois",
+    "rdap",
+    "feishu",
+    "dingtalk",
+    "wecom",
+    "bark",
+    "devops"
+  ],
+  "license": "MIT",
+  "author": "xyl081011",
+  "homepage": "https://github.com/xyl081011/dengta#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xyl081011/dengta.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xyl081011/dengta/issues"
+  },
+  "type": "module",
+  "bin": {
+    "dengta": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "dengta.example.yaml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"import('node:fs').then(fs => fs.chmodSync('dist/cli.js', 0o755))\"",
+    "build:hud": "bash macos/build.sh",
+    "hud": "npm run build && node dist/cli.js hud",
+    "dev": "node dist/cli.js",
+    "demo": "node dist/cli.js demo",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3"
+  }
+}

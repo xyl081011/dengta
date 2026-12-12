@@ -1,0 +1,111 @@
+# ============================================================
+# 灯塔 (Dengta) 完整示例配置
+# 复制为 dengta.yaml 并填入环境变量即可使用
+# ============================================================
+
+settings:
+  timeout_ms: 10000
+  concurrency: 6
+  warn_days: 30
+  crit_days: 7
+  notify_only_on_alert: true
+  hotkey: "option+d"
+
+ai:
+  - name: DeepSeek 官方
+    provider: deepseek
+    api_key: ${DEEPSEEK_API_KEY}
+    warn_below: 20
+    crit_below: 5
+    max_balance: 100
+
+  - name: 硅基流动 SiliconFlow
+    provider: siliconflow
+    api_key: ${SILICONFLOW_API_KEY}
+    warn_below: 15
+    crit_below: 5
+    max_balance: 100
+
+  - name: 月之暗面 Kimi
+    provider: moonshot
+    api_key: ${MOONSHOT_API_KEY}
+    warn_below: 20
+    crit_below: 5
+    max_balance: 100
+
+  - name: OpenRouter
+    provider: openrouter
+    api_key: ${OPENROUTER_API_KEY}
+    warn_below: 10
+    crit_below: 2
+    max_balance: 50
+
+  - name: 自建 New-API 中转站
+    provider: newapi
+    base_url: https://relay.example.com
+    api_key: ${NEWAPI_ACCESS_TOKEN}
+    user_id: 1
+    quota_per_unit: 500000
+    currency: USD
+    warn_below: 5
+    crit_below: 1
+
+ssl:
+  - name: 主站 HTTPS 证书
+    host: github.com
+    warn_days: 30
+    crit_days: 7
+
+domains:
+  - name: 主站域名
+    domain: github.com
+    warn_days: 60
+    crit_days: 15
+
+http:
+  - name: 线上健康检查
+    url: https://github.com
+    expect_status: 200
+    warn_ms: 1500
+
+renewals:
+  - name: 阿里云轻量应用服务器
+    vendor: 阿里云
+    expires_at: "2027-02-15"
+    cycle: yearly
+    cost: 99
+    currency: CNY
+    warn_days: 30
+    crit_days: 7
+    note: 记得领续费优惠券
+
+  - name: Apple Developer 账号
+    vendor: Apple
+    expires_at: "2027-05-01"
+    cycle: yearly
+    cost: 688
+    currency: CNY
+
+notifiers:
+  - type: feishu
+    name: 飞书运维群
+    webhook: ${FEISHU_WEBHOOK}
+    secret: ${FEISHU_SECRET}
+
+  - type: dingtalk
+    name: 钉钉告警机器人
+    webhook: ${DINGTALK_WEBHOOK}
+    secret: ${DINGTALK_SECRET}
+
+  - type: wecom
+    name: 企业微信群
+    webhook: ${WECOM_WEBHOOK}
+
+  - type: bark
+    name: iPhone Bark
+    url: ${BARK_URL}
+    group: Dengta
+
+  - type: serverchan
+    name: 微信 Server酱
+    send_key: ${SERVERCHAN_KEY}
